@@ -1,286 +1,155 @@
-/* ------------- RESET / BASE ------------- */
+@font-face { font-family: Plex; src: url(assets/fonts/plex-sans-latin-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Plex; src: url(assets/fonts/plex-sans-latin-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: PlexMono; src: url(assets/fonts/plex-mono-latin-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --bg: #0f161b;
+  --raised: #162027;
+  --line: #2b3942;
+  --control: #6f8592;
+  --text: #e4eaed;
+  --muted: #a3b1ba;
+  --flag: #f2b84b;
+  --mono: PlexMono, ui-monospace, Consolas, monospace;
+  --bar: 3.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-padding-top: calc(var(--bar) + 1rem); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
 body {
   margin: 0;
-  padding: 0;
-  background-color: #1a1a1a; /* Dark background */
-  color: #f2f2f2;           /* Light text */
-  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 Plex, system-ui, sans-serif;
 }
 
-/* ------------- NAV BAR ------------- */
-.nav-bar {
-  background-color: #262626;
-  border-bottom: 3px solid #0af0ff;
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, b { font-weight: 600; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--flag); outline-offset: 3px; border-radius: 3px; }
+
+.wrap { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; padding: 0.6rem 1rem; background: var(--flag); color: var(--bg); }
+.skip:focus { top: 0.5rem; }
+
+/* Sticky bar */
+.bar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar-inner { width: min(68rem, 100% - 2.5rem); height: var(--bar); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.brand { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.nav-links { position: relative; display: flex; gap: 0.25rem; margin-right: -0.7rem; }
+.nav-links a { display: flex; align-items: center; height: var(--bar); padding: 0 0.7rem; color: var(--muted); font-size: 0.9375rem; text-decoration: none; border-bottom: 2px solid transparent; }
+.nav-links a:hover { color: var(--text); }
+.nav-links a[aria-current] { color: var(--text); border-bottom-color: var(--flag); }
+.nav-links a:focus-visible { outline-offset: -4px; }
+
+/* Hero */
+.hero-inner { display: grid; grid-template-columns: 1fr minmax(0, 17rem); gap: 3rem; align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.75rem); letter-spacing: -0.03em; }
+.pitch { max-width: 34ch; margin-top: 1.1rem; font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.4; }
+.avail { margin-top: 0.75rem; color: var(--muted); }
+.portrait { width: 100%; border-radius: 0.9rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 1px solid var(--control); border-radius: 0.4rem; background: none; color: var(--text); font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer; }
+.button:hover { border-color: var(--text); }
+.primary { background: var(--flag); border-color: var(--flag); color: var(--bg); }
+.primary:hover { background: #ffd07a; border-color: #ffd07a; }
+.button:disabled { opacity: 0.6; cursor: default; }
+
+.traffic { border-block: 1px solid var(--line); }
+.stage { position: relative; height: clamp(11rem, 23vw, 16rem); overflow: hidden; }
+.stage img, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.traffic canvas { opacity: 0; }
+.traffic.is-live canvas { opacity: 1; }
+.traffic.is-live img { visibility: hidden; }
+.traffic-key { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; font: 0.8125rem/1 var(--mono); color: var(--muted); }
+.traffic-key span { margin-right: 1.1rem; white-space: nowrap; }
+.traffic-key span::before { content: ""; display: inline-block; width: 0.85rem; height: 0.45rem; margin-right: 0.45rem; border-radius: 1px; background: var(--control); }
+.traffic-key .key-pass::before { background: #dfe6ea; }
+.traffic-key .key-flag::before { background: var(--flag); }
+.traffic-key button { min-height: 2.75rem; margin-right: -0.6rem; padding: 0 0.6rem; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+
+/* Sections */
+main > section:not(.hero) { padding-top: clamp(4rem, 9vw, 6.5rem); }
+h2 { margin-bottom: 1.75rem; font-size: clamp(1.75rem, 4vw, 2.4rem); letter-spacing: -0.02em; }
+h3 { font-size: 1.25rem; }
+.prose { max-width: 60ch; }
+.prose p + p { margin-top: 1rem; }
+
+.state { color: var(--flag); font: 0.875rem/1.5 var(--mono); }
+.state.done { color: var(--muted); }
+
+/* Projects */
+.project { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 1.25rem 3.5rem; padding-block: 2.25rem; border-top: 1px solid var(--line); }
+.project header p { margin-top: 0.6rem; color: var(--muted); }
+.project header .state { color: var(--flag); }
+.repo { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0.4rem; font-weight: 600; text-decoration-color: var(--flag); text-decoration-thickness: 2px; }
+.repo:hover { color: var(--flag); }
+.project dl { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.85rem 1.25rem; }
+.project dt { color: var(--muted); }
+.project dd { max-width: 60ch; }
+.tools { font: 0.875rem/1.7 var(--mono); padding-top: 0.1rem; }
+.lead h3 { font-size: clamp(1.5rem, 3vw, 1.9rem); }
+
+.log { margin-top: 1.75rem; padding: 1rem 1.25rem; background: var(--raised); border-radius: 0.5rem; font: 0.9rem/1.8 var(--mono); }
+.log figcaption { color: var(--muted); }
+.log li { display: flex; gap: 1.25rem; }
+.log time { color: var(--muted); }
+.log .hit span { color: var(--flag); }
+
+/* Experience */
+.jobs li { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 0.4rem 3.5rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.when { color: var(--muted); font: 0.9rem/1.6 var(--mono); }
+.org { margin-block: 0.3rem 0.6rem; color: var(--muted); }
+.org .state { margin-left: 0.6rem; white-space: nowrap; }
+.jobs div > p { max-width: 62ch; }
+
+/* Certs and CTFs */
+.status-list li { display: grid; grid-template-columns: 19rem 8rem minmax(0, 1fr); gap: 0.2rem 3.5rem; align-items: baseline; padding-block: 0.9rem; border-top: 1px solid var(--line); }
+.status-list p { color: var(--muted); }
+
+/* Contact */
+.contact-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.5rem 3.5rem; }
+.contact-form { position: relative; display: grid; justify-items: start; }
+.contact-form label { margin-bottom: 0.35rem; font-weight: 600; }
+.contact-form input:not(.trap), .contact-form textarea { width: 100%; margin-bottom: 1.15rem; padding: 0.65rem 0.8rem; border: 1px solid var(--control); border-radius: 0.4rem; background: var(--raised); color: var(--text); font: inherit; }
+.contact-form textarea { resize: vertical; }
+.trap { position: absolute; opacity: 0; pointer-events: none; }
+.form-status { min-height: 1.6em; margin-top: 0.75rem; }
+.form-status[data-state="error"] { color: var(--flag); }
+
+footer { margin-top: clamp(4rem, 9vw, 6.5rem); padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
+
+@media (max-width: 60rem) {
+  .project, .jobs li { grid-template-columns: minmax(0, 1fr); }
+  .status-list li { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; }
+  .status-list p { grid-column: 1 / -1; }
 }
 
-.nav {
-  display: flex;
-  align-items: center;  /* ensures vertical centering of items */
-  gap: 2rem;
-  list-style: none;
-  padding: 10px 20px;
-  margin: 0;
-}
-
-.nav-item > a {
-  text-decoration: none;
-  color: #0af0ff;
-  font-size: 1.1rem;
-  font-weight: bold;
-}
-
-.little-icon {
-  width: 40px;         /* fix smaller icon size in nav bar */
-  height: 40px;        /* keep height same -> perfectly circular */
-  object-fit: cover;   /* no distortion */
-  border-radius: 50%;
-}
-
-/* ------------- INTRO SECTION ------------- */
-.introduction {
-  display: grid;
-  grid-template-columns: 400px auto;
-  gap: 1rem;
-  height: 400px; /* If it crops too much, remove or reduce this. */
-  margin-top: 0;
-  margin-bottom: 0;
-  background-color: #1f1f1f;
-}
-
-.intro-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;  /* center the image vertically too */
-}
-
-.profile {
-  width: 250px;          /* fixed size for a perfect circle */
-  height: 250px;         /* same as width */
-  object-fit: cover;     /* crop if rectangular */
-  border-radius: 50%;    
-  border: 5px solid #0af0ff;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
-  margin-right: 5px;
-}
-
-.h1 {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.intro-h1 h1 {
-  margin: 0;
-  font-size: 5rem;
-  color: #0af0ff; /* accent color for heading */
-}
-
-.para {
-  margin: 1rem 0;
-  color: #f2f2f2;
-}
-
-.icons > a > img {
-  width: 35px;
-  height: 35px;
-  object-fit: cover;
-  border-radius: 5px;
-  margin-right: 10px;
-}
-
-/* Remove underlines on icon links */
-.icons a {
-  text-decoration: none;
-}
-
-/* ------------- MAIN SECTION ------------- */
-.stuff {
-  display: flex;
-  justify-content: center;
-  background-color: #1a1a1a;
-}
-
-.contain {
-  width: 90%;
-  max-width: 1400px;
-  margin-top: 15px;
-  margin-bottom: 20px;
-  display: flex;
-  flex-direction: column; /* fallback for small screens */
-  gap: 2rem;
-}
-
-/* Two columns at large screens: LEFT = Projects, RIGHT = Experience & Education */
-@media (min-width: 1100px) {
-  .contain {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr; /* left-col is bigger for projects, right-col narrower */
-    gap: 2rem;
-  }
-}
-
-@media(max-width:1050px) and (min-width:700px){
-  .intro-h1 h1 {
-    margin: 0;
-    font-size: 3rem;
-    color: #0af0ff; /* accent color for heading */
-  }
-
-}
-
-/* Left column = Projects */
-.left-col {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-/* Right column = Experience + Education */
-.right-col {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-/* ------------- PROJECTS ------------- */
-.feat-projects {
-  background-color: #2a2a2a;
-  border: 3px solid #0af0ff;
-  border-radius: 8px;
-  padding: 1.5rem;
-}
-
-.project-heading {
-  text-align: center;
-  margin-bottom: 1rem;
-}
-.project-heading h3 {
-  margin: 0 0 0.5rem 0;
-  color: #0af0ff;
-  font-size: 1.8rem;
-}
-.project-heading p {
-  margin: 0;
-  color: #f2f2f2;
-}
-
-/* container for cards */
-.project-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5rem;
-}
-
-/* project card */
-.project-card {
-  background-color: #1e1e1e;
-  border: 2px solid #0af0ff;
-  border-radius: 8px;
-  width: 280px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
-}
-
-.project-card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  display: block;
-}
-
-.card-content {
-  padding: 1rem;
-}
-
-.card-content h4 {
-  margin: 0 0 0.5rem;
-  color: #0af0ff;
-  font-size: 1.1rem;
-}
-.card-content p {
-  margin: 0 0 1rem;
-  color: #f2f2f2;
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-/* "View on GitHub" link */
-.card-content a {
-  text-decoration: none;
-  color: #1a1a1a;
-  background-color: #0af0ff;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  transition: background-color 0.3s ease;
-}
-.card-content a:hover {
-  background-color: #5affff; /* lighter teal on hover */
-}
-
-/* ------------- EXPERIENCE & EDUCATION ------------- */
-.experience,
-.education {
-  background-color: #2a2a2a;
-  border: 3px solid #0af0ff;
-  border-radius: 8px;
-  padding: 1rem;
-}
-
-.experience h2,
-.education h2 {
-  margin: 0 0 0.5rem;
-  color: #0af0ff;
-}
-.experience h3,
-.education h3 {
-  margin: 0 0 0.5rem;
-  color: #f2f2f2;
-}
-.experience h4,
-.education h4 {
-  margin: 0 0 0.5rem;
-  color: #ccc;
-  font-style: italic;
-}
-
-.experience ul,
-.education ul {
-  margin: 0;
-  padding-left: 20px;
-}
-
-/* ------------- RESPONSIVE TWEAKS FOR SMALLER SCREENS ------------- */
-@media (max-width: 1099px) {
-  .contain {
-    display: flex;
-    flex-direction: column; /* stack them for smaller screens */
-  }
-}
-
-@media (max-width: 700px) {
-  .introduction {
-    grid-template-columns: 1fr; /* single column if too narrow */
-    height: auto;               /* remove forced height */
-    padding: 1rem;
-  }
-
-  .profile {
-    width: 180px;
-    height: 180px;
-  }
-
-  .intro-h1 h1 {
-    font-size: 2rem;
-  }
-
-  .icons > a > img {
-    width: 30px;
-    height: 30px;
-  }
-
-  .nav {
-    gap: 1rem;
-  }
+@media (max-width: 45rem) {
+  .bar-inner { gap: 1rem; padding-left: 0; }
+  .brand { display: none; }
+  .nav-links { flex: 1; justify-content: space-between; gap: 0; margin-inline: -1.25rem; padding-inline: 0.75rem; overflow-x: auto; scrollbar-width: none; }
+  .nav-links a { padding-inline: 0.3rem; font-size: 0.8438rem; }
+  .org .state { display: block; margin-left: 0; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.5rem; }
+  .portrait { width: 7.5rem; order: -1; }
+  .traffic-key { font-size: 0.75rem; }
+  .traffic-key span { margin-right: 0.6rem; }
+  .traffic-key span::before { margin-right: 0.3rem; }
+  .button { padding-inline: 0.9rem; }
+  .actions { margin-top: 1.25rem; gap: 0.6rem; }
+  .project dl { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .project dd + dt { margin-top: 0.85rem; }
+  .contact-body { grid-template-columns: minmax(0, 1fr); }
 }

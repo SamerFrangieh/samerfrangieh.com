@@ -1,168 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Samer Frangieh</title>
-  <link rel="icon" href="./images/sam.png" type="image/png" />
-  
-  <!-- Bootstrap -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-    crossorigin="anonymous"
-  />
-  
-  <!-- Custom CSS -->
-  <link href="style.css" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.web3forms.com; form-action https://api.web3forms.com; base-uri 'none'">
+  <title>Samer Frangieh | Network security and cloud detection</title>
+  <meta name="description" content="Cybersecurity student at Carleton University working in network security, cloud detection and incident response. Projects, experience and resume.">
+  <link rel="canonical" href="https://samerfrangieh.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Samer Frangieh">
+  <meta property="og:description" content="Cybersecurity student working in network security, cloud detection and incident response.">
+  <meta property="og:url" content="https://samerfrangieh.com/">
+  <meta name="theme-color" content="#0f161b">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/plex-sans-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="assets/js/main.js"></script>
 </head>
-
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Nav Bar ------------------------------->
-  <section class="nav-bar">
-    <div class="nav nav-links">
-      <li>
+  <header class="bar">
+    <nav class="bar-inner" aria-label="Main">
+      <a class="brand" href="#top">Samer Frangieh</a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certs">Certs</a></li>
+        <li><a href="#ctfs">CTFs</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="name">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <h1 id="name">Samer Frangieh</h1>
+          <p class="pitch">Cybersecurity student at Carleton working in network security, cloud detection and incident response.</p>
+          <p class="avail">Open to internships from May 2027.</p>
+          <ul class="actions">
+            <li><a class="button primary" href="resume.pdf">Resume (PDF)</a></li>
+            <li><a class="button" href="https://github.com/SamerFrangieh">GitHub</a></li>
+            <li><a class="button" href="https://www.linkedin.com/in/samer-frangieh-b0504521b/">LinkedIn</a></li>
+          </ul>
+        </div>
+        <img class="portrait" src="assets/img/portrait.svg" width="400" height="400" alt="Illustrated portrait of Samer">
+      </div>
+      <div class="traffic">
+        <div class="stage">
+          <img src="assets/img/traffic.svg" alt="" width="1600" height="300">
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <div class="wrap traffic-key">
+          <p><span class="key-in">incoming</span> <span class="key-pass">forwarded</span> <span class="key-flag">flagged</span></p>
+          <button type="button" hidden>Pause</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+
+      <article class="project lead">
+        <header>
+          <h3>Cloud Detection &amp; Response Lab</h3>
+          <p>A deliberately vulnerable AWS company that I attacked, then defended.</p>
+          <a class="repo" href="https://github.com/SamerFrangieh/cloud-detection-lab">View the repo</a>
+        </header>
         <div>
-          <!-- Smaller icon in Nav -->
-          <img src="./images/sam2.jpg" class="little-icon" alt="Profile icon" />
+          <dl>
+            <dt>Problem</dt>
+            <dd>I wanted hands-on practice catching real cloud attacks from logs, and stopping one without a person in the loop.</dd>
+            <dt>What I did</dt>
+            <dd>Built the environment in Terraform and sent CloudTrail logs to Elastic SIEM. I ran 8 attack techniques with Stratus Red Team and wrote 7 detection rules. All 8 were caught. A Lambda function also disables backdoor access keys and posts to Slack.</dd>
+            <dt>Tools</dt>
+            <dd class="tools">AWS, Terraform, Elastic SIEM, Lambda, EventBridge, Python, Stratus Red Team</dd>
+          </dl>
+          <figure class="log">
+            <figcaption>Automated response test, UTC</figcaption>
+            <ol>
+              <li><time>19:07:38</time> <span>backdoor access key created</span></li>
+              <li class="hit"><time>19:09:24</time> <span>key disabled by Lambda</span></li>
+            </ol>
+          </figure>
         </div>
-      </li>
-      <li>
-        <div class="nav-item">
-          <a href="#abt">About Me</a>
-        </div>
-      </li>
-      <li>
-        <div class="nav-item">
-          <a href="./websitelinks/resume.html">Resume</a>
-        </div>
-      </li>
-      <li>
-        <div class="nav-item">
-          <a href="#projects">Projects</a>
-        </div>
-      </li>
-      <li>
-        <div class="nav-item">
-          <a href="https://linktr.ee/samerfrangieh">Socials</a>
-        </div>
-      </li>
-    </div>
-  </section>
+      </article>
 
-  <!-- Intro Page ------------------------------->
-  <section class="intro">
-    <div class="introduction colobacki">
-      <div class="intro-item">
-        <!-- Perfectly circular profile image -->
-        <img src="./images/sam2.jpg" class="profile" alt="Profile picture of Samer" />
+      <article class="project">
+        <header>
+          <h3>SOC Detection Lab</h3>
+          <p>A small monitored network with its own attacker.</p>
+          <a class="repo" href="https://github.com/SamerFrangieh/soc_homelab">View the repo</a>
+        </header>
+        <dl>
+          <dt>Problem</dt>
+          <dd>See what a brute-force attack looks like from the analyst’s side of a SIEM.</dd>
+          <dt>What I did</dt>
+          <dd>Set up three virtual machines: a Wazuh server, a monitored desktop and a Kali attacker. I ran an SSH brute force with Hydra, investigated the 4,106 authentication failures Wazuh recorded, and wrote up how an analyst should respond.</dd>
+          <dt>Tools</dt>
+          <dd class="tools">Wazuh, Kali Linux, Hydra, Ubuntu, VirtualBox</dd>
+        </dl>
+      </article>
+
+      <article class="project">
+        <header>
+          <h3>Malware Analysis Lab: AsyncRAT</h3>
+          <p>Following a remote access trojan from first download to encrypted control channel.</p>
+          <a class="repo" href="https://github.com/SamerFrangieh/malware-analysis-lab">View the repo</a>
+        </header>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Understand how a common trojan gets in, stays in and hides its traffic.</dd>
+          <dt>What I did</dt>
+          <dd>Studied a public sandbox report and a packet capture of a real infection. I traced a payload disguised as a JPEG, registry persistence and the TLS fingerprint that can expose its encrypted traffic, then documented the indicators of compromise.</dd>
+          <dt>Tools</dt>
+          <dd class="tools">Any.Run, Wireshark, MalwareBazaar, VirusTotal</dd>
+        </dl>
+      </article>
+
+      <article class="project">
+        <header>
+          <h3>AppSec &amp; DevSecOps Pipeline</h3>
+          <p class="state">In progress</p>
+          <p>Break a web app, fix it, then automate the checks.</p>
+          <a class="repo" href="https://github.com/SamerFrangieh/appsec-devsecops-pipeline">View the repo</a>
+        </header>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Catch web application flaws before they ship, not after.</dd>
+          <dt>The plan</dt>
+          <dd>Run a containerized Flask app on Kubernetes, threat-model it with STRIDE and test it with Burp Suite. Then add a pipeline that scans code, containers and secrets on every change.</dd>
+          <dt>Tools</dt>
+          <dd class="tools">Flask, Docker, Kubernetes, Burp Suite, GitHub Actions, Semgrep, OWASP ZAP, Trivy</dd>
+        </dl>
+      </article>
+    </section>
+
+    <section class="wrap" id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Experience</h2>
+      <ol class="jobs">
+        <li>
+          <p class="when">Jan 2027 – Apr 2027</p>
+          <div>
+            <h3>Cyber Security Analyst, co-op</h3>
+            <p class="org">Royal Bank of Canada (RBC), Toronto <span class="state">Incoming</span></p>
+            <p>Joining to work on certificate lifecycle management and public key infrastructure.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Sep 2026 – Jan 2027</p>
+          <div>
+            <h3>Deep Packet Inspection QA Engineer, co-op</h3>
+            <p class="org">Nokia, Ottawa</p>
+            <p>Quality assurance for deep packet inspection: network traffic analysis and Python test automation.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Sep 2025 – Jan 2026</p>
+          <div>
+            <h3>Operations Analyst</h3>
+            <p class="org">Royal Canadian Mint, Ottawa. Secret clearance</p>
+            <p>Deployed and hardened 50+ endpoints, and automated access provisioning with Active Directory, MFA and Azure DevOps to meet ITSG-33 controls.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Aug 2024 – Sep 2025</p>
+          <div>
+            <h3>IT Technical Analyst</h3>
+            <p class="org">Royal Canadian Mounted Police (RCMP), Ottawa. Secret clearance</p>
+            <p>Resolved 2,000+ incidents across 200+ applications in 13 months, and onboarded 50+ employees with least-privilege access.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap" id="certs" aria-labelledby="certs-h">
+      <h2 id="certs-h">Certifications</h2>
+      <ul class="status-list">
+        <li><b>CompTIA Security+</b> <span class="state done">Earned</span></li>
+        <li><b>Microsoft AZ-900</b> <span class="state done">Earned</span></li>
+        <li><b>Microsoft SC-500</b> <span class="state">In progress</span></li>
+        <li><b>CompTIA CySA+</b> <span class="state">In progress</span></li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="ctfs" aria-labelledby="ctfs-h">
+      <h2 id="ctfs-h">CTFs</h2>
+      <ul class="status-list">
+        <li><b>OverTheWire: Bandit</b> <span class="state done">Complete</span> <p>Linux, SSH, networking tools, permissions, cron and Git.</p></li>
+        <li><b>OverTheWire: Natas</b> <span class="state">In progress</span> <p>Web application security.</p></li>
+        <li><b>PortSwigger Web Security Academy</b> <span class="state">In progress</span> <p>Hands-on web security labs.</p></li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <div class="prose">
+        <p>I’m a fourth-year Computer Science student in the cybersecurity stream at Carleton University in Ottawa, graduating in December 2027.</p>
+        <p>In 2026 I spent a semester in Sydney, Australia, studying cybersecurity and computer science on exchange at Macquarie University.</p>
+        <p>Away from the keyboard I’m into powerlifting, traveling and learning new things. I speak English and French.</p>
       </div>
-      <div class="h1">
-        <div class="intro-h1">
-          <h1>Hi, 👋 I'm Samer Frangieh.</h1>
+    </section>
+
+    <section class="wrap" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <div class="contact-body">
+        <div class="prose">
+          <p>Hiring for a security role, need consulting help, or want to talk about a project? Send me a message.</p>
+          <ul class="actions">
+            <li><a class="button" href="resume.pdf" download="Samer-Frangieh-Resume.pdf">Download resume</a></li>
+            <li><a class="button" href="https://www.linkedin.com/in/samer-frangieh-b0504521b/">LinkedIn</a></li>
+          </ul>
         </div>
-        <div class="para intro-h1">
-          <p>Inspired. Curious. Tech-Oriented.</p>
-        </div>
-        <div class="icons intro-h1">
-          <a href="https://github.com/SamerFrangieh">
-            <img src="./images/github-logo.png" alt="GitHub icon" />
-          </a>
-          <a href="https://www.linkedin.com/in/samer-frangieh-b0504521b/">
-            <img src="./images/linkedin.png" alt="LinkedIn icon" />
-          </a>
-          <a href="https://github.com/SamerFrangieh">
-            <img src="./images/web.png" alt="Web icon" />
-          </a>
-        </div>
+        <!-- Messages are relayed by Web3Forms. Its access key is meant to be public. -->
+        <form class="contact-form" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY">
+          <input type="hidden" name="subject" value="New message from samerfrangieh.com">
+          <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required maxlength="100">
+          <label for="f-email">Your email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200">
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" rows="5" required maxlength="5000"></textarea>
+          <button class="button primary" type="submit">Send message</button>
+          <p class="form-status" role="status"></p>
+        </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Main Section: Projects on the LEFT, Experience & Education on the RIGHT (for wide screens) -->
-  <section class="intro" id="abt">
-    <div class="stuff">
-      <div class="contain">
-        
-        <!-- Left column: Projects -->
-        <section class="feat-projects left-col" id="projects">
-          <div class="project-heading">
-            <h3>🧑‍💻 My Featured Projects</h3>
-            <p>
-              Here are a few projects I've worked on recently. Want to see more?<br />
-              Reach out on my <a href="https://linktr.ee/samerfrangieh" target="_blank">Socials</a>.
-            </p>
-          </div>
-
-          <div class="project-container">
-            <!-- Project Card 1 -->
-            <div class="project-card">
-              <img src="./images/fitforall-edit.png" alt="Fitness Club Management System" />
-              <div class="card-content">
-                <h4>🏋️‍♂️ Fitness Club Management System</h4>
-                <p>Gym Admin System using Django, Python, SQL, HTML/CSS</p>
-                <a href="https://github.com/SamerFrangieh/FitForAll" target="_blank">View on GitHub</a>
-              </div>
-            </div>
-
-            <!-- Project Card 2 -->
-            <div class="project-card">
-              <img src="./images/Screenshot 2024-12-25 142301.png" alt="Health Tracking Qt/C++" />
-              <div class="card-content">
-                <h4>🧩 Health Tracking (Qt, C++, C)</h4>
-                <p>Bio-sensor data with GUI for real-time tracking</p>
-                <a href="https://github.com/SamerFrangieh/FitForAll" target="_blank">View on GitHub</a>
-              </div>
-            </div>
-
-            <!-- Project Card 3 -->
-            <div class="project-card">
-              <img src="./images/rps123.png" alt="Rock Paper Scissors" />
-              <div class="card-content">
-                <h4>✂️📃🪨 Rock Paper Scissors</h4>
-                <p>A quick game using HTML/CSS, JavaScript, jQuery, Node.js</p>
-                <a href="https://github.com/SamerFrangieh/Rock-Paper-Scissors" target="_blank">View on GitHub</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Right column: Experience and Education -->
-        <div class="right-col">
-          <!-- Experience Section -->
-          <div class="experience">
-            <h2><u>🧑‍💼 My Experience</u></h2>
-            <h3>Technical Analyst at RCMP</h3>
-            <h4><i>RCMP </i></h4>
-            <h4>Sep 2024 - present </h4>
-            
-            <h3>Science, Mathematics and Programming Tutor</h3>
-            <h4><i>AEFC</i></h4>
-            <ul>
-              <li>Helped improve the academic performance of 10+ struggling students in math, science, and programming.</li>
-              <li>Tutored students with interactive learning and adapted teaching strategies to each student’s learning style.</li>
-              <li>Successfully increased the students’ average grades by +17%, showing a great improvement in their understanding.</li>
-            </ul>
-          </div>
-
-          <!-- Education Section -->
-          <div class="education">
-            <h2><u>🎓 My Education</u></h2>
-            <h3>Bachelor of Computer Science (Computer and Internet Security Stream)</h3>
-            <h4><i>Carleton University</i></h4>
-            <ul>
-              <li>Minor: Business</li>
-              <li>Available for a co-op position starting Dec 2024 for either 4 months or 8 months.</li>
-              <li>Relevant Courses: Operating Systems, Intro to Software Engineering, Data Structures and Algorithms</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
+  <footer class="wrap">
+    <p>© 2026 Samer Frangieh</p>
+  </footer>
 </body>
 </html>
