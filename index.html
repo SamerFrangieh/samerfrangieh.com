@@ -11,19 +11,24 @@
   <meta property="og:title" content="Samer Frangieh">
   <meta property="og:description" content="Cybersecurity student working in network security, cloud detection and incident response.">
   <meta property="og:url" content="https://samerfrangieh.com/">
-  <meta name="theme-color" content="#0f161b">
+  <meta name="theme-color" content="#070a0f">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/plex-sans-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="assets/js/main.js"></script>
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="assets/js/main.js?v=3"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <img src="assets/img/network.svg" alt="">
+    <canvas></canvas>
+  </div>
 
   <header class="bar">
-    <nav class="bar-inner" aria-label="Main">
-      <a class="brand" href="#top">Samer Frangieh</a>
-      <ul class="nav-links">
+    <nav aria-label="Main">
+      <a class="brand" href="#home">Samer Frangieh</a>
+      <ul>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#certs">Certs</a></li>
@@ -34,190 +39,162 @@
     </nav>
   </header>
 
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="name">
-      <div class="wrap hero-inner">
-        <div class="hero-text">
-          <h1 id="name">Samer Frangieh</h1>
-          <p class="pitch">Cybersecurity student at Carleton working in network security, cloud detection and incident response.</p>
-          <p class="avail">Open to internships from May 2027.</p>
-          <ul class="actions">
-            <li><a class="button primary" href="resume.pdf">Resume (PDF)</a></li>
-            <li><a class="button" href="https://github.com/SamerFrangieh">GitHub</a></li>
-            <li><a class="button" href="https://www.linkedin.com/in/samer-frangieh-b0504521b/">LinkedIn</a></li>
-          </ul>
-        </div>
-        <img class="portrait" src="assets/img/portrait.svg" width="400" height="400" alt="Illustrated portrait of Samer">
-      </div>
-      <div class="traffic">
-        <div class="stage">
-          <img src="assets/img/traffic.svg" alt="" width="1600" height="300">
-          <canvas aria-hidden="true"></canvas>
-        </div>
-        <div class="wrap traffic-key">
-          <p><span class="key-in">incoming</span> <span class="key-pass">forwarded</span> <span class="key-flag">flagged</span></p>
-          <button type="button" hidden>Pause</button>
-        </div>
+  <main>
+    <section class="panel hub" id="home" aria-labelledby="name">
+      <div class="wrap">
+        <h1 id="name">Samer Frangieh</h1>
+        <p class="pitch"><strong>Cybersecurity student at Carleton University</strong> Network security, cloud detection and incident response</p>
+        <ul class="menu">
+          <li><a href="#projects"><img src="assets/img/icons/folder-git-2.svg" alt="" width="28" height="28"><b>Projects</b><span>Cloud, SOC, malware, AppSec</span></a></li>
+          <li><a href="#experience"><img src="assets/img/icons/briefcase-business.svg" alt="" width="28" height="28"><b>Experience</b><span>RBC, Nokia, Mint, RCMP</span></a></li>
+          <li><a href="#certs"><img src="assets/img/icons/badge-check.svg" alt="" width="28" height="28"><b>Certs</b><span>Security+ and AZ-900</span></a></li>
+          <li><a href="#ctfs"><img src="assets/img/icons/flag.svg" alt="" width="28" height="28"><b>CTFs</b><span>Bandit complete</span></a></li>
+          <li><a href="#about"><img src="assets/img/icons/user-round.svg" alt="" width="28" height="28"><b>About</b><span>Carleton, Sydney, powerlifting</span></a></li>
+          <li><a href="#contact"><img src="assets/img/icons/mail.svg" alt="" width="28" height="28"><b>Contact</b><span>Send me a message</span></a></li>
+        </ul>
+        <ul class="links">
+          <li><a class="button primary" href="resume.pdf">Resume</a></li>
+          <li><a class="button" href="https://github.com/SamerFrangieh">GitHub</a></li>
+          <li><a class="button" href="https://www.linkedin.com/in/samer-frangieh-b0504521b/">LinkedIn</a></li>
+        </ul>
       </div>
     </section>
 
-    <section class="wrap" id="projects" aria-labelledby="projects-h">
-      <h2 id="projects-h">Projects</h2>
-
-      <article class="project lead">
-        <header>
-          <h3>Cloud Detection &amp; Response Lab</h3>
-          <p>A deliberately vulnerable AWS company that I attacked, then defended.</p>
-          <a class="repo" href="https://github.com/SamerFrangieh/cloud-detection-lab">View the repo</a>
-        </header>
-        <div>
-          <dl>
-            <dt>Problem</dt>
-            <dd>I wanted hands-on practice catching real cloud attacks from logs, and stopping one without a person in the loop.</dd>
-            <dt>What I did</dt>
-            <dd>Built the environment in Terraform and sent CloudTrail logs to Elastic SIEM. I ran 8 attack techniques with Stratus Red Team and wrote 7 detection rules. All 8 were caught. A Lambda function also disables backdoor access keys and posts to Slack.</dd>
-            <dt>Tools</dt>
-            <dd class="tools">AWS, Terraform, Elastic SIEM, Lambda, EventBridge, Python, Stratus Red Team</dd>
-          </dl>
-          <figure class="log">
-            <figcaption>Automated response test, UTC</figcaption>
-            <ol>
-              <li><time>19:07:38</time> <span>backdoor access key created</span></li>
-              <li class="hit"><time>19:09:24</time> <span>key disabled by Lambda</span></li>
-            </ol>
-          </figure>
+    <section class="panel" id="projects" aria-labelledby="projects-h">
+      <div class="wrap">
+        <h2 id="projects-h">Projects</h2>
+        <div class="projects">
+          <div class="picker" aria-label="Choose a project">
+            <button type="button" id="tab-aws" aria-controls="p-aws"><span class="mark"><img src="assets/img/tools/aws.svg" alt="" width="24" height="24"></span><span>Cloud Detection &amp; Response Lab</span></button>
+            <button type="button" id="tab-soc" aria-controls="p-soc"><span class="mark"><img src="assets/img/tools/wazuh.png" alt="" width="24" height="24"></span><span>SOC Detection Lab</span></button>
+            <button type="button" id="tab-rat" aria-controls="p-rat"><span class="mark"><img src="assets/img/tools/wireshark.svg" alt="" width="24" height="24"></span><span>Malware Analysis Lab</span></button>
+            <button type="button" id="tab-appsec" aria-controls="p-appsec"><span class="mark"><img src="assets/img/tools/kubernetes.svg" alt="" width="24" height="24"></span><span>AppSec &amp; DevSecOps Pipeline</span></button>
+          </div>
+          <div class="details">
+            <article id="p-aws" aria-labelledby="h-aws">
+              <h3 id="h-aws">Cloud Detection &amp; Response Lab</h3>
+              <ul class="stack" aria-label="Tools">
+                <li><span><img src="assets/img/tools/aws.svg" alt="" width="28" height="28"></span>AWS</li>
+                <li><span><img src="assets/img/tools/terraform.svg" alt="" width="28" height="28"></span>Terraform</li>
+                <li><span><img src="assets/img/tools/elastic.svg" alt="" width="28" height="28"></span>Elastic SIEM</li>
+                <li><span><img src="assets/img/tools/lambda.svg" alt="" width="28" height="28"></span>Lambda</li>
+                <li><span><img src="assets/img/tools/python.svg" alt="" width="28" height="28"></span>Python</li>
+              </ul>
+              <dl>
+                <dt>Problem</dt><dd>Catch real cloud attacks from logs, and stop one automatically.</dd>
+                <dt>What I did</dt><dd>Built a vulnerable AWS environment, ran 8 attack techniques and wrote 7 rules that caught them all. A Lambda disables backdoor keys in under 2 minutes.</dd>
+              </dl>
+              <a class="button" href="https://github.com/SamerFrangieh/cloud-detection-lab">View on GitHub</a>
+            </article>
+            <article id="p-soc" aria-labelledby="h-soc">
+              <h3 id="h-soc">SOC Detection Lab</h3>
+              <ul class="stack" aria-label="Tools">
+                <li><span><img src="assets/img/tools/wazuh.png" alt="" width="28" height="28"></span>Wazuh</li>
+                <li><span><img src="assets/img/tools/kali.svg" alt="" width="28" height="28"></span>Kali Linux</li>
+                <li><span><img src="assets/img/tools/hydra.svg" alt="" width="28" height="28"></span>Hydra</li>
+                <li><span><img src="assets/img/tools/virtualbox.png" alt="" width="28" height="28"></span>VirtualBox</li>
+              </ul>
+              <dl>
+                <dt>Problem</dt><dd>See a brute-force attack from the analyst’s side.</dd>
+                <dt>What I did</dt><dd>Attacked my own network over SSH, then investigated the 4,106 failed logins Wazuh recorded.</dd>
+              </dl>
+              <a class="button" href="https://github.com/SamerFrangieh/soc_homelab">View on GitHub</a>
+            </article>
+            <article id="p-rat" aria-labelledby="h-rat">
+              <h3 id="h-rat">Malware Analysis Lab</h3>
+              <ul class="stack" aria-label="Tools">
+                <li><span><img src="assets/img/tools/anyrun.png" alt="" width="28" height="28"></span>Any.Run</li>
+                <li><span><img src="assets/img/tools/wireshark.svg" alt="" width="28" height="28"></span>Wireshark</li>
+                <li><span><img src="assets/img/tools/malwarebazaar.svg" alt="" width="28" height="28"></span>MalwareBazaar</li>
+                <li><span><img src="assets/img/tools/virustotal.svg" alt="" width="28" height="28"></span>VirusTotal</li>
+              </ul>
+              <dl>
+                <dt>Problem</dt><dd>Understand how a common trojan gets in, stays in and hides.</dd>
+                <dt>What I did</dt><dd>Used a public sandbox report and a real packet capture to trace its disguised payload, persistence and encrypted traffic.</dd>
+              </dl>
+              <a class="button" href="https://github.com/SamerFrangieh/malware-analysis-lab">View on GitHub</a>
+            </article>
+            <article id="p-appsec" aria-labelledby="h-appsec">
+              <h3 id="h-appsec">AppSec &amp; DevSecOps Pipeline</h3>
+              <ul class="stack" aria-label="Tools">
+                <li><span><img src="assets/img/tools/kubernetes.svg" alt="" width="28" height="28"></span>Kubernetes</li>
+                <li><span><img src="assets/img/tools/burpsuite.svg" alt="" width="28" height="28"></span>Burp Suite</li>
+                <li><span><img src="assets/img/tools/github-actions.svg" alt="" width="28" height="28"></span>GitHub Actions</li>
+                <li><span><img src="assets/img/tools/semgrep.svg" alt="" width="28" height="28"></span>Semgrep</li>
+                <li><span><img src="assets/img/tools/trivy.svg" alt="" width="28" height="28"></span>Trivy</li>
+              </ul>
+              <dl>
+                <dt>Problem</dt><dd>Catch web app flaws before they ship.</dd>
+                <dt>The plan</dt><dd>Threat-model and test a Flask app on Kubernetes, then scan every change automatically.</dd>
+              </dl>
+              <a class="button" href="https://github.com/SamerFrangieh/appsec-devsecops-pipeline">View on GitHub</a>
+            </article>
+          </div>
         </div>
-      </article>
-
-      <article class="project">
-        <header>
-          <h3>SOC Detection Lab</h3>
-          <p>A small monitored network with its own attacker.</p>
-          <a class="repo" href="https://github.com/SamerFrangieh/soc_homelab">View the repo</a>
-        </header>
-        <dl>
-          <dt>Problem</dt>
-          <dd>See what a brute-force attack looks like from the analyst’s side of a SIEM.</dd>
-          <dt>What I did</dt>
-          <dd>Set up three virtual machines: a Wazuh server, a monitored desktop and a Kali attacker. I ran an SSH brute force with Hydra, investigated the 4,106 authentication failures Wazuh recorded, and wrote up how an analyst should respond.</dd>
-          <dt>Tools</dt>
-          <dd class="tools">Wazuh, Kali Linux, Hydra, Ubuntu, VirtualBox</dd>
-        </dl>
-      </article>
-
-      <article class="project">
-        <header>
-          <h3>Malware Analysis Lab: AsyncRAT</h3>
-          <p>Following a remote access trojan from first download to encrypted control channel.</p>
-          <a class="repo" href="https://github.com/SamerFrangieh/malware-analysis-lab">View the repo</a>
-        </header>
-        <dl>
-          <dt>Problem</dt>
-          <dd>Understand how a common trojan gets in, stays in and hides its traffic.</dd>
-          <dt>What I did</dt>
-          <dd>Studied a public sandbox report and a packet capture of a real infection. I traced a payload disguised as a JPEG, registry persistence and the TLS fingerprint that can expose its encrypted traffic, then documented the indicators of compromise.</dd>
-          <dt>Tools</dt>
-          <dd class="tools">Any.Run, Wireshark, MalwareBazaar, VirusTotal</dd>
-        </dl>
-      </article>
-
-      <article class="project">
-        <header>
-          <h3>AppSec &amp; DevSecOps Pipeline</h3>
-          <p class="state">In progress</p>
-          <p>Break a web app, fix it, then automate the checks.</p>
-          <a class="repo" href="https://github.com/SamerFrangieh/appsec-devsecops-pipeline">View the repo</a>
-        </header>
-        <dl>
-          <dt>Problem</dt>
-          <dd>Catch web application flaws before they ship, not after.</dd>
-          <dt>The plan</dt>
-          <dd>Run a containerized Flask app on Kubernetes, threat-model it with STRIDE and test it with Burp Suite. Then add a pipeline that scans code, containers and secrets on every change.</dd>
-          <dt>Tools</dt>
-          <dd class="tools">Flask, Docker, Kubernetes, Burp Suite, GitHub Actions, Semgrep, OWASP ZAP, Trivy</dd>
-        </dl>
-      </article>
-    </section>
-
-    <section class="wrap" id="experience" aria-labelledby="experience-h">
-      <h2 id="experience-h">Experience</h2>
-      <ol class="jobs">
-        <li>
-          <p class="when">Jan 2027 – Apr 2027</p>
-          <div>
-            <h3>Cyber Security Analyst, co-op</h3>
-            <p class="org">Royal Bank of Canada (RBC), Toronto <span class="state">Incoming</span></p>
-            <p>Joining to work on certificate lifecycle management and public key infrastructure.</p>
-          </div>
-        </li>
-        <li>
-          <p class="when">Sep 2026 – Jan 2027</p>
-          <div>
-            <h3>Deep Packet Inspection QA Engineer, co-op</h3>
-            <p class="org">Nokia, Ottawa</p>
-            <p>Quality assurance for deep packet inspection: network traffic analysis and Python test automation.</p>
-          </div>
-        </li>
-        <li>
-          <p class="when">Sep 2025 – Jan 2026</p>
-          <div>
-            <h3>Operations Analyst</h3>
-            <p class="org">Royal Canadian Mint, Ottawa. Secret clearance</p>
-            <p>Deployed and hardened 50+ endpoints, and automated access provisioning with Active Directory, MFA and Azure DevOps to meet ITSG-33 controls.</p>
-          </div>
-        </li>
-        <li>
-          <p class="when">Aug 2024 – Sep 2025</p>
-          <div>
-            <h3>IT Technical Analyst</h3>
-            <p class="org">Royal Canadian Mounted Police (RCMP), Ottawa. Secret clearance</p>
-            <p>Resolved 2,000+ incidents across 200+ applications in 13 months, and onboarded 50+ employees with least-privilege access.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="wrap" id="certs" aria-labelledby="certs-h">
-      <h2 id="certs-h">Certifications</h2>
-      <ul class="status-list">
-        <li><b>CompTIA Security+</b> <span class="state done">Earned</span></li>
-        <li><b>Microsoft AZ-900</b> <span class="state done">Earned</span></li>
-        <li><b>Microsoft SC-500</b> <span class="state">In progress</span></li>
-        <li><b>CompTIA CySA+</b> <span class="state">In progress</span></li>
-      </ul>
-    </section>
-
-    <section class="wrap" id="ctfs" aria-labelledby="ctfs-h">
-      <h2 id="ctfs-h">CTFs</h2>
-      <ul class="status-list">
-        <li><b>OverTheWire: Bandit</b> <span class="state done">Complete</span> <p>Linux, SSH, networking tools, permissions, cron and Git.</p></li>
-        <li><b>OverTheWire: Natas</b> <span class="state">In progress</span> <p>Web application security.</p></li>
-        <li><b>PortSwigger Web Security Academy</b> <span class="state">In progress</span> <p>Hands-on web security labs.</p></li>
-      </ul>
-    </section>
-
-    <section class="wrap" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">About</h2>
-      <div class="prose">
-        <p>I’m a fourth-year Computer Science student in the cybersecurity stream at Carleton University in Ottawa, graduating in December 2027.</p>
-        <p>In 2026 I spent a semester in Sydney, Australia, studying cybersecurity and computer science on exchange at Macquarie University.</p>
-        <p>Away from the keyboard I’m into powerlifting, traveling and learning new things. I speak English and French.</p>
       </div>
     </section>
 
-    <section class="wrap" id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Contact</h2>
-      <div class="contact-body">
-        <div class="prose">
-          <p>Hiring for a security role, need consulting help, or want to talk about a project? Send me a message.</p>
-          <ul class="actions">
-            <li><a class="button" href="resume.pdf" download="Samer-Frangieh-Resume.pdf">Download resume</a></li>
-            <li><a class="button" href="https://www.linkedin.com/in/samer-frangieh-b0504521b/">LinkedIn</a></li>
-          </ul>
-        </div>
+    <section class="panel" id="experience" aria-labelledby="experience-h">
+      <div class="wrap">
+        <h2 id="experience-h">Experience</h2>
+        <ol class="tiles four">
+          <li><div class="plate"><img src="assets/img/logos/rbc.svg" alt="" width="52" height="60"></div><p class="mono when">Jan 2027 – Apr 2027</p><h3>RBC</h3><p class="role">Cyber Security Analyst, <span class="nowrap">co-op</span></p><p>Certificate lifecycle management and public key infrastructure.</p></li>
+          <li><div class="plate"><img src="assets/img/logos/nokia.svg" alt="" width="136" height="32"></div><p class="mono when">Sep 2026 – Jan 2027</p><h3>Nokia</h3><p class="role">Deep Packet Inspection QA Engineer, <span class="nowrap">co-op</span></p><p>Network traffic analysis and Python test automation.</p></li>
+          <li><div class="plate"><img src="assets/img/logos/mint.svg" alt="" width="120" height="60"></div><p class="mono when">Sep 2025 – Jan 2026</p><h3>Royal Canadian Mint</h3><p class="role">Operations Analyst</p><p>Hardened 50+ endpoints and automated access provisioning. Secret clearance.</p></li>
+          <li><div class="plate"><img src="assets/img/logos/canada.svg" alt="" width="84" height="42"></div><p class="mono when">Aug 2024 – Sep 2025</p><h3>RCMP</h3><p class="role">IT Technical Analyst</p><p>Resolved 2,000+ incidents across 200+ applications. Secret clearance.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel" id="certs" aria-labelledby="certs-h">
+      <div class="wrap">
+        <h2 id="certs-h">Certifications</h2>
+        <ul class="tiles four">
+          <li><div class="plate"><img src="assets/img/logos/security-plus.png" alt="" width="88" height="88"></div><h3>Security+</h3><p>CompTIA</p><p class="state done">Earned</p></li>
+          <li><div class="plate"><img src="assets/img/logos/az-900.svg" alt="" width="88" height="88"></div><h3>AZ-900</h3><p>Microsoft Azure Fundamentals</p><p class="state done">Earned</p></li>
+          <li><div class="plate"><img src="assets/img/logos/microsoft.svg" alt="" width="50" height="50"></div><h3>SC-500</h3><p>Microsoft</p></li>
+          <li><div class="plate"><img src="assets/img/logos/comptia.svg" alt="" width="140" height="30"></div><h3>CySA+</h3><p>CompTIA</p><p class="state">In progress</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="ctfs" aria-labelledby="ctfs-h">
+      <div class="wrap">
+        <h2 id="ctfs-h">CTFs</h2>
+        <ul class="tiles">
+          <li><div class="plate"><img src="assets/img/logos/linux.svg" alt="" width="50" height="60"></div><h3>Bandit</h3><p>OverTheWire. Linux, SSH and networking.</p><p class="state done">Complete</p></li>
+          <li><div class="plate"><img src="assets/img/icons/globe.svg" alt="" width="50" height="50"></div><h3>Natas</h3><p>OverTheWire. Web security.</p></li>
+          <li><div class="plate"><img src="assets/img/logos/portswigger.svg" alt="" width="152" height="33"></div><h3>PortSwigger</h3><p>Web Security Academy labs.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <h2 id="about-h">About</h2>
+        <ul class="tiles">
+          <li><div class="plate"><img src="assets/img/logos/carleton.svg" alt="" width="48" height="58"></div><h3>Carleton University</h3><p>Fourth-year Computer Science, cybersecurity stream. Graduating December 2027.</p></li>
+          <li><div class="plate"><img src="assets/img/logos/macquarie.svg" alt="" width="144" height="43"></div><h3>Sydney, Australia</h3><p>Exchange at Macquarie University in 2026, studying cybersecurity and computer science.</p></li>
+          <li><div class="plate"><img src="assets/img/icons/dumbbell.svg" alt="" width="50" height="50"><img src="assets/img/icons/plane.svg" alt="" width="50" height="50"></div><h3>Off the clock</h3><p>Powerlifting, traveling and learning new things.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h">Contact</h2>
+        <div class="contact-body">
+          <div>
+            <p class="lede">Hiring, need consulting help, or want to talk security?</p>
+            <p>Open to internships from May 2027.</p>
+            <ul class="links">
+              <li><a class="button" href="resume.pdf" download="Samer-Frangieh-Resume.pdf">Download resume</a></li>
+              <li><a class="button" href="https://www.linkedin.com/in/samer-frangieh-b0504521b/">LinkedIn</a></li>
+            </ul>
+          </div>
         <!-- Messages are relayed by Web3Forms. Its access key is meant to be public. -->
         <form class="contact-form" action="https://api.web3forms.com/submit" method="post">
-          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY">
+          <input type="hidden" name="access_key" value="aff48f4c-5852-4b9d-963a-9b800e014273">
           <input type="hidden" name="subject" value="New message from samerfrangieh.com">
           <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="f-name">Your name</label>
@@ -225,16 +202,15 @@
           <label for="f-email">Your email</label>
           <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200">
           <label for="f-message">Message</label>
-          <textarea id="f-message" name="message" rows="5" required maxlength="5000"></textarea>
+          <textarea id="f-message" name="message" rows="4" required maxlength="5000"></textarea>
           <button class="button primary" type="submit">Send message</button>
           <p class="form-status" role="status"></p>
         </form>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <p>© 2026 Samer Frangieh</p>
-  </footer>
+  <button class="motion" type="button" hidden>Pause motion</button>
 </body>
 </html>
